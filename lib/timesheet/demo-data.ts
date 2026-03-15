@@ -1,0 +1,48 @@
+const demoEntries = [
+  { date: "2026-03-01", submittedAt: "2026-03-01T18:20:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 7.5, billable: true },
+  { date: "2026-03-01", submittedAt: "2026-03-02T07:40:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-01", submittedAt: "2026-03-01T20:10:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "BI migration", hours: 6.5, billable: true },
+  { date: "2026-03-01", submittedAt: "2026-03-01T17:50:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Internal ops", hours: 5.5, billable: false },
+  { date: "2026-03-02", submittedAt: "2026-03-02T18:10:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-02", submittedAt: "2026-03-02T19:05:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 7, billable: true },
+  { date: "2026-03-02", submittedAt: "2026-03-03T08:05:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "BI migration", hours: 7.5, billable: true },
+  { date: "2026-03-02", submittedAt: "2026-03-02T18:35:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Internal ops", hours: 6, billable: false },
+  { date: "2026-03-03", submittedAt: "2026-03-03T18:00:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-03", submittedAt: "2026-03-03T19:20:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 7.5, billable: true },
+  { date: "2026-03-03", submittedAt: "2026-03-03T18:40:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7, billable: true },
+  { date: "2026-03-03", submittedAt: "2026-03-03T17:10:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 6.5, billable: false },
+  { date: "2026-03-04", submittedAt: "2026-03-04T18:22:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-04", submittedAt: "2026-03-05T09:15:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 7, billable: true },
+  { date: "2026-03-04", submittedAt: "2026-03-04T18:54:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7.5, billable: true },
+  { date: "2026-03-04", submittedAt: "2026-03-04T18:18:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 6, billable: false },
+  { date: "2026-03-05", submittedAt: "2026-03-05T18:00:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 7.5, billable: true },
+  { date: "2026-03-05", submittedAt: "2026-03-05T18:35:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 8, billable: true },
+  { date: "2026-03-05", submittedAt: "2026-03-05T18:50:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7, billable: true },
+  { date: "2026-03-05", submittedAt: "2026-03-06T07:35:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 6.5, billable: false },
+  { date: "2026-03-06", submittedAt: "2026-03-06T17:45:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-06", submittedAt: "2026-03-06T19:00:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 7.5, billable: true },
+  { date: "2026-03-06", submittedAt: "2026-03-06T18:42:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7.5, billable: true },
+  { date: "2026-03-06", submittedAt: "2026-03-06T17:55:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 5.5, billable: false },
+  { date: "2026-03-09", submittedAt: "2026-03-09T18:28:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-09", submittedAt: "2026-03-10T07:20:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 8, billable: true },
+  { date: "2026-03-09", submittedAt: "2026-03-09T18:47:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7, billable: true },
+  { date: "2026-03-09", submittedAt: "2026-03-09T17:58:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 6, billable: false },
+  { date: "2026-03-10", submittedAt: "2026-03-10T18:11:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-10", submittedAt: "2026-03-10T18:58:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 7.5, billable: true },
+  { date: "2026-03-10", submittedAt: "2026-03-10T18:49:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7, billable: true },
+  { date: "2026-03-10", submittedAt: "2026-03-11T07:42:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 6.5, billable: false },
+  { date: "2026-03-11", submittedAt: "2026-03-11T18:04:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-11", submittedAt: "2026-03-11T19:12:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 7, billable: true },
+  { date: "2026-03-11", submittedAt: "2026-03-11T18:53:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7.5, billable: true },
+  { date: "2026-03-11", submittedAt: "2026-03-11T17:35:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 6, billable: false },
+  { date: "2026-03-12", submittedAt: "2026-03-12T18:14:00.000Z", employee: "Анна Морозова", team: "Delivery", project: "ERP rollout", hours: 8, billable: true },
+  { date: "2026-03-12", submittedAt: "2026-03-13T08:10:00.000Z", employee: "Кирилл Серов", team: "Delivery", project: "Customer portal", hours: 7.5, billable: true },
+  { date: "2026-03-12", submittedAt: "2026-03-12T18:40:00.000Z", employee: "Мария Соколова", team: "Analytics", project: "Forecast model", hours: 7.5, billable: true },
+  { date: "2026-03-12", submittedAt: "2026-03-12T17:48:00.000Z", employee: "Илья Смирнов", team: "Operations", project: "Support queue", hours: 6.5, billable: false },
+];
+
+export type DemoEntry = (typeof demoEntries)[number];
+
+export function getDemoEntries() {
+  return demoEntries;
+}
